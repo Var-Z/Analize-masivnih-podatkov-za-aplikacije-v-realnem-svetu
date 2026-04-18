@@ -4,6 +4,17 @@ var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 
+// SPREMENI NA SVOJE PODATKE BRO
+var uri = "mongodb+srv://<db_username>:<db_password>@rai.fnzoqrv.mongodb.net/?appName=RAI"
+
+var mongoose = require('mongoose');
+
+mongoose.connect(uri, { dbName: 'masivnipodatki' });
+
+mongoose.Promise = global.Promise;
+var db = mongoose.connection;
+db.on('error', console.error.bind(console, 'MongoDB connection error:'));
+
 var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
 
@@ -18,6 +29,16 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
+
+var session = require('express-session');
+var { MongoStore } = require('connect-mongo');
+
+app.use(session({
+  secret: 'work hard',
+  resave: true,
+  saveUninitialized: false,
+  store: MongoStore.create({ mongoUrl: uri })
+}));
 
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
