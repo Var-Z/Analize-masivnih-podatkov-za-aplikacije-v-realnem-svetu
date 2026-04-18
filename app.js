@@ -4,7 +4,7 @@ var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 
-// SPREMENI NA SVOJE PODATKE BRO
+
 var uri = "mongodb+srv://<db_username>:<db_password>@rai.fnzoqrv.mongodb.net/?appName=RAI"
 
 var mongoose = require('mongoose');
